@@ -9,7 +9,6 @@ import android.os.Bundle;
 import android.provider.Settings;
 import android.view.View;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -22,14 +21,14 @@ public class MainActivity extends Activity {
         super.onCreate(b);
         LinearLayout ll = new LinearLayout(this);
         ll.setOrientation(LinearLayout.VERTICAL);
-        ll.setPadding(50, 50, 50, 50);
+        ll.setPadding(50, 80, 50, 50);
 
         TextView tv = new TextView(this);
-        tv.setText("MLBB Vision Aimbot\n1. Klik START CAPTURE (Izinkan rekam layar)\n2. Klik ACCESSIBILITY (Aktifkan)\n3. Klik JALANKAN AIMBOT\n4. Buka MLBB");
+        tv.setText("MLBB Auto-Fire\n\n1. Klik START CAPTURE (Izinkan rekam layar)\n2. Klik ACCESSIBILITY (Aktifkan)\n3. Klik JALANKAN AIMBOT\n4. Buka MLBB (Training Mode)");
         ll.addView(tv);
 
         Button btnCap = new Button(this);
-        btnCap.setText("1. START CAPTURE (IZIN LAYAR)");
+        btnCap.setText("1. START CAPTURE");
         btnCap.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -49,14 +48,6 @@ public class MainActivity extends Activity {
         });
         ll.addView(btnAcc);
 
-        final EditText etX = new EditText(this);
-        etX.setHint("Attack X % (default: 85)");
-        ll.addView(etX);
-
-        final EditText etY = new EditText(this);
-        etY.setHint("Attack Y % (default: 85)");
-        ll.addView(etY);
-
         Button btnRun = new Button(this);
         btnRun.setText("3. JALANKAN AIMBOT");
         btnRun.setOnClickListener(new View.OnClickListener() {
@@ -66,12 +57,6 @@ public class MainActivity extends Activity {
                     startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName())));
                     Toast.makeText(MainActivity.this, "Beri izin overlay dulu!", Toast.LENGTH_SHORT).show();
                 } else {
-                    float px = 0.85f, py = 0.85f;
-                    try {
-                        if(!etX.getText().toString().isEmpty()) px = Float.parseFloat(etX.getText().toString()) / 100f;
-                        if(!etY.getText().toString().isEmpty()) py = Float.parseFloat(etY.getText().toString()) / 100f;
-                    } catch(Exception e){}
-                    AimService.setAttackButton(px, py);
                     Toast.makeText(MainActivity.this, "Aimbot Menyala! Buka MLBB sekarang.", Toast.LENGTH_LONG).show();
                     finish();
                 }
